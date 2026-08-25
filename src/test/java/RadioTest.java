@@ -1,115 +1,137 @@
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class RadioTest {
 
     @Test
-    void shouldSetStation() {
+    void shouldCreateWithDefaultStations() {
         Radio radio = new Radio();
+        assertEquals(10, radio.getStationCount());
+        assertEquals(0, radio.getCurrentStation());
+        assertEquals(0, radio.getCurrentVolume());
+    }
 
-        radio.setCurrentStation(5);
+    @Test
+    void shouldCreateWithCustomStations() {
+        Radio radio = new Radio(5);
+        assertEquals(5, radio.getStationCount());
+    }
 
-        assertEquals(5, radio.getCurrentStation());
+    @Test
+    void shouldCreateWithZeroStationsAsDefault() {
+        Radio radio = new Radio(0);
+        assertEquals(10, radio.getStationCount());
+    }
+
+    @Test
+    void shouldCreateWithNegativeStationsAsDefault() {
+        Radio radio = new Radio(-5);
+        assertEquals(10, radio.getStationCount());
+    }
+
+    @Test
+    void shouldSetStationInRange() {
+        Radio radio = new Radio(5);
+        radio.setStation(3);
+        assertEquals(3, radio.getCurrentStation());
+    }
+
+    @Test
+    void shouldNotSetStationAboveMax() {
+        Radio radio = new Radio(5);
+        radio.setStation(5);
+        assertEquals(0, radio.getCurrentStation());
     }
 
     @Test
     void shouldNotSetStationBelowZero() {
-        Radio radio = new Radio();
-
-        radio.setCurrentStation(-1);
-
+        Radio radio = new Radio(5);
+        radio.setStation(-1);
         assertEquals(0, radio.getCurrentStation());
     }
 
     @Test
-    void shouldNotSetStationAboveNine() {
+    void shouldNextFromLastToZeroWithDefaultStations() {
         Radio radio = new Radio();
-
-        radio.setCurrentStation(10);
-
-        assertEquals(0, radio.getCurrentStation());
-    }
-
-    @Test
-    void shouldSwitchToNextStation() {
-        Radio radio = new Radio();
-
-        radio.setCurrentStation(5);
+        radio.setStation(9);
         radio.next();
-
-        assertEquals(6, radio.getCurrentStation());
-    }
-
-    @Test
-    void shouldSwitchFromLastStationToFirst() {
-        Radio radio = new Radio();
-
-        radio.setCurrentStation(9);
-        radio.next();
-
         assertEquals(0, radio.getCurrentStation());
     }
 
     @Test
-    void shouldSwitchToPreviousStation() {
-        Radio radio = new Radio();
-
-        radio.setCurrentStation(5);
-        radio.prev();
-
-        assertEquals(4, radio.getCurrentStation());
+    void shouldNextFromLastToZeroWithCustomStations() {
+        Radio radio = new Radio(5);
+        radio.setStation(4);
+        radio.next();
+        assertEquals(0, radio.getCurrentStation());
     }
 
     @Test
-    void shouldSwitchFromFirstStationToLast() {
+    void shouldNextFromMiddle() {
+        Radio radio = new Radio(5);
+        radio.setStation(2);
+        radio.next();
+        assertEquals(3, radio.getCurrentStation());
+    }
+
+    @Test
+    void shouldPrevFromZeroToLastWithDefaultStations() {
         Radio radio = new Radio();
-
-        radio.setCurrentStation(0);
+        radio.setStation(0);
         radio.prev();
-
         assertEquals(9, radio.getCurrentStation());
     }
 
     @Test
-    void shouldIncreaseVolume() {
-        Radio radio = new Radio();
-
-        radio.increaseVolume();
-
-        assertEquals(1, radio.getCurrentVolume());
+    void shouldPrevFromZeroToLastWithCustomStations() {
+        Radio radio = new Radio(5);
+        radio.setStation(0);
+        radio.prev();
+        assertEquals(4, radio.getCurrentStation());
     }
 
     @Test
-    void shouldDecreaseVolume() {
-        Radio radio = new Radio();
-
-        radio.increaseVolume();
-        radio.increaseVolume();
-        radio.decreaseVolume();
-
-        assertEquals(1, radio.getCurrentVolume());
+    void shouldPrevFromMiddle() {
+        Radio radio = new Radio(5);
+        radio.setStation(2);
+        radio.prev();
+        assertEquals(1, radio.getCurrentStation());
     }
 
     @Test
-    void shouldNotIncreaseVolumeAbove100() {
+    void shouldIncreaseVolumeUpToHundred() {
         Radio radio = new Radio();
-
         for (int i = 0; i < 100; i++) {
             radio.increaseVolume();
         }
-
-        radio.increaseVolume();
-
         assertEquals(100, radio.getCurrentVolume());
     }
 
     @Test
-    void shouldNotDecreaseVolumeBelow0() {
+    void shouldNotIncreaseAboveHundred() {
         Radio radio = new Radio();
+        for (int i = 0; i < 101; i++) {
+            radio.increaseVolume();
+        }
+        assertEquals(100, radio.getCurrentVolume());
+    }
 
+    @Test
+    void shouldDecreaseVolumeDownToZero() {
+        Radio radio = new Radio();
+        for (int i = 0; i < 50; i++) {
+            radio.increaseVolume();
+        }
+        for (int i = 0; i < 50; i++) {
+            radio.decreaseVolume();
+        }
+        assertEquals(0, radio.getCurrentVolume());
+    }
+
+    @Test
+    void shouldNotDecreaseBelowZero() {
+        Radio radio = new Radio();
         radio.decreaseVolume();
-
         assertEquals(0, radio.getCurrentVolume());
     }
 }
