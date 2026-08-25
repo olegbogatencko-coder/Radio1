@@ -3,6 +3,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class RadioTest {
 
+    // ----- Тесты для конструкторов -----
+
     @Test
     void shouldCreateWithDefaultStations() {
         Radio radio = new Radio();
@@ -29,6 +31,8 @@ public class RadioTest {
         assertEquals(10, radio.getStationCount());
     }
 
+    // ----- Тесты для установки станции -----
+
     @Test
     void shouldSetStationInRange() {
         Radio radio = new Radio(5);
@@ -49,6 +53,8 @@ public class RadioTest {
         radio.setStation(-1);
         assertEquals(0, radio.getCurrentStation());
     }
+
+    // ----- Тесты для next() -----
 
     @Test
     void shouldNextFromLastToZeroWithDefaultStations() {
@@ -74,6 +80,8 @@ public class RadioTest {
         assertEquals(3, radio.getCurrentStation());
     }
 
+    // ----- Тесты для prev() -----
+
     @Test
     void shouldPrevFromZeroToLastWithDefaultStations() {
         Radio radio = new Radio();
@@ -97,6 +105,8 @@ public class RadioTest {
         radio.prev();
         assertEquals(1, radio.getCurrentStation());
     }
+
+    // ----- Тесты для громкости -----
 
     @Test
     void shouldIncreaseVolumeUpToHundred() {
